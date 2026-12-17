@@ -1,12 +1,13 @@
 ---
-- name: Install Git
-  hosts: all
+- hosts: webservers
+  user: user
   become: true
+  become_user: user
 
   tasks:
+    # install Git
     - name: Install Git
-      ansible.builtin.apt:
+      apt:
         name: git
         state: present
-        update_cache: true
-        cache_valid_time: 3600
+
