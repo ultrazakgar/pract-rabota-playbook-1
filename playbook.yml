@@ -1,21 +1,18 @@
 ---
-- hosts: webservers
-  user: user
+- name: Configure Nginx web server
+  hosts: all
   become: true
-  become_user: user
-  
+
   tasks:
-    # install nginx or update to latest version
-    - name: Update the repository cache and update package "nginx" to latest version using default release squeeze-backport
+    - name: Install Nginx
       ansible.builtin.apt:
         name: nginx
         state: present
-    #    default_release: squeeze-backports
-#        update_cache: yes # в доке написано yes, значит не true
+        update_cache: true
         cache_valid_time: 3600
-    # start service nginx
-    - name: Start service nginx, if not started
+
+    - name: Ensure Nginx is running and enabled on boot
       ansible.builtin.service:
         name: nginx
         state: started
-
+        enabled: true
